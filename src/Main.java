@@ -3,11 +3,12 @@ public class Main {
 
 //        Задача 1
         int firstFriday = 1;
-        for (int i = 0; i <= 31; i++) {
+        for (int i = 0; i <= 31; i += 7) {
             int today = firstFriday + i;
-            if (i % 7 == 0) {
+            if (i % 7 == 0 && today <= 31) {
                 System.out.println("Сегодня пятница, " + today + "-е число. Необходимо подготовить отчет");
-            }}
+            }
+        }
 
 //        Задача 2
 //        Вариант 1
@@ -73,21 +74,19 @@ public class Main {
         int charge = 20;
         int minute = 0;
         int overheats = 0;
-        while (charge <= 100 || overheats <= 3) {
+        while (charge < 100 && overheats <= 3) {
             minute++;
             if (minute % 10 == 0) {
                 overheats++;
                 System.out.println("Перегрев");
+                if (overheats == 3) {
+                    System.out.println("Зарядка прекращена. Текущий заряд: " + charge + " %");
+                    break;
+                }
                 minute += 2;
                 continue;
-            } else {
-                charge += 2;
             }
-            if (overheats == 3) {
-                System.out.println("Зарядка прекращена. Текущий заряд: " + charge + " %");
-                break;
-
-            }
+            charge += 2;
         }
         System.out.println("Время зарядки составило " + minute + " минут");
     }
